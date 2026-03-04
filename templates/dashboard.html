@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+        }
+        .stat-box {
+            flex: 1;
+            background: #4e73df;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-box h2 {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 Dashboard thống kê</h2>
+
+<div class="stats">
+    <div class="stat-box">
+        <h2>{{ tong_hoso }}</h2>
+        <p>Tổng hồ sơ</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ so_template }}</h2>
+        <p>Số template</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ tong_file_du_kien }}</h2>
+        <p>Tổng file sẽ tạo</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📍 Phân bố theo địa chỉ</h3>
+    <canvas id="myChart"></canvas>
+</div>
+
+<script>
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ diachi_labels | tojson }},
+            datasets: [{
+                label: 'Số hồ sơ',
+                data: {{ diachi_values | tojson }},
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
